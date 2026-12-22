@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { TabNav } from '../tabNavigation';
 import { FieldProps,
     GraphProps, GraphRange, InstructionData, LineProps, LineSetProps,
-    SetStdProps, StdProps, TabData, createSeedString
+    StdProps, TabData, createSeedString
 } from '../common';
 import { GraphForm } from '../graphs/graphForm';
 import { Assignment } from '../assignments/assignment';
@@ -134,11 +134,11 @@ export const ConfidenceIntervals: React.FC<GraphProps> = (graphProps) => {
                                 seedField: true} as FieldProps}
                             stdProps={{audioFeature, data1, data2, dataPoints,
                                 genre1, genre2, meanData1, meanData2, prng,
-                                seed} as StdProps}
+                                seed}}
                             setStdProps={{setAudioFeature, setData1, setData2,
                                 setDataPoints, setGenre1, setGenre2,
                                 setMeanData1, setMeanData2, setPRNG,
-                                setSeed} as SetStdProps}
+                                setSeed}}
                             graphRange={{} as GraphRange} />
                         <div className="col-md-9">
                             <GraphDisplay
