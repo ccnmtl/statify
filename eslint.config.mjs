@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import js from '@eslint/js';
 import { FlatCompat } from '@eslint/eslintrc';
+import { fixupConfigRules } from '@eslint/compat';
 import stylistic from '@stylistic/eslint-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -19,10 +20,10 @@ const compat = new FlatCompat({
 
 export default [{
     ignores: ['**/*.json', '**/*.test.*'],
-}, ...compat.extends(
+}, ...fixupConfigRules(compat.extends(
     'eslint:recommended',
     'plugin:react/recommended',
-),
+)),
 security.configs.recommended,
 {
     plugins: {

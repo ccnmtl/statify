@@ -18,8 +18,8 @@ describe('Gaussian Function', () => {
     });
     test('(se) and (n) cannot be zero', () => {
         // Throws error if se or n is 0
-        expect(() => {gaussian(0, 0, 0, N)}).toThrowError('Divide by zero');
-        expect(() => {gaussian(0, 1, 0, 0)}).toThrowError('Divide by zero');
+        expect(() => {gaussian(0, 0, 0, N)}).toThrow('Divide by zero');
+        expect(() => {gaussian(0, 1, 0, 0)}).toThrow('Divide by zero');
     });
 });
 

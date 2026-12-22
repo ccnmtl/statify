@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { TabNav } from '../tabNavigation';
-import { TabData, InstructionData, GraphProps, StdProps, SetStdProps,
-    LineProps, LineSetProps, FieldProps, createSeedString } from '../common';
+import { TabData, InstructionData, GraphProps, StdProps,
+    LineProps, LineSetProps, createSeedString } from '../common';
 import { GraphForm } from '../graphs/graphForm';
 import { Assignment } from '../assignments/assignment';
 import { KeyTermModal } from '../keyTermModal';
@@ -150,14 +150,14 @@ export const ComparingGenres: React.FC<GraphProps> = (graphProps) => {
                             fieldProps={{audioFeatureField: true,
                                 dataPointsField: true, genre1Field: true,
                                 genre2Field: true,
-                                seedField: true} as FieldProps}
+                                seedField: true}}
                             stdProps={{audioFeature, data1, data2, dataPoints,
                                 genre1, genre2, meanData1, meanData2, prng,
-                                seed} as StdProps}
+                                seed}}
                             setStdProps={{setAudioFeature, setData1, setData2,
                                 setDataPoints, setGenre1, setGenre2,
                                 setMeanData1, setMeanData2, setPRNG,
-                                setSeed} as SetStdProps}
+                                setSeed}}
                             graphRange={{
                                 min: graphMin,
                                 max: graphMax,
@@ -170,10 +170,10 @@ export const ComparingGenres: React.FC<GraphProps> = (graphProps) => {
                                     genre2, meanData1, meanData2,
                                     seed} as StdProps}
                                 lineProps={{oldData, oldData2, prevData,
-                                    prevData2} as LineProps}
+                                    prevData2}}
                                 lineSetProps={{setOldData, setOldData2,
                                     setPrevData,
-                                    setPrevData2} as LineSetProps}
+                                    setPrevData2}}
                                 graphRange={{
                                     min: graphMin,
                                     max: graphMax,
