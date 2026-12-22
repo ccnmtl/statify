@@ -3,7 +3,7 @@ import {
 } from '../src/graphs/estimatedSampleDistribution';
 //TODO: mock out genres
 
-import { getDataPoints } from '../src/graphs/utils.js'
+import { getDataPoints } from '../src/graphs/utils'
 import seedrandom from 'seedrandom'; 
 
 const N = 100;
