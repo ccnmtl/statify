@@ -128,14 +128,14 @@ export const Assignment: React.FC<AssignmentProps>  = (
 
             <div className={'mb-3'}>
                 <div className='row'>
-                    <div className='col-4'>
+                    <div className='col-12 col-md-6'>
                         <div>
                             <label htmlFor={'name-input'}
                                 className={'form-label'}>
                                 Name:
                             </label>
                             {nameError && (
-                                <span className={'text-danger fs-6 ms-5'}>
+                                <span className={'text-danger fs-6 ms-3'}>
                                     * Required
                                 </span>
                             )}
@@ -144,32 +144,35 @@ export const Assignment: React.FC<AssignmentProps>  = (
                             className='form-control w-100 mb-4'
                             id='name-input'
                             placeholder='Name'
+                            autoComplete='name'
                             onChange={handleName}
                             defaultValue={name}
                             name="name" />
                     </div>
-                    <div className='col-4'>
+                    <div className='col-12 col-md-6'>
                         <div>
                             <label htmlFor={'uni-input'}
                                 className={'form-label'}>
                                 Uni:
                             </label>
                             {uniError && (
-                                <span className={'text-danger fs-6 ms-5'}>
+                                <span className={'text-danger fs-6 ms-3'}>
                                     * Required
                                 </span>
-
                             )}
-                            <input type='text'
-                                className='form-control w-50 mb-4'
-                                id='uni-input'
-                                placeholder='Uni'
-                                onChange={handleUni}
-                                defaultValue={uni}
-                                name='uni' />
                         </div>
+                        <input type='text'
+                            className='form-control w-100 mb-4'
+                            id='uni-input'
+                            placeholder='Uni'
+                            autoCapitalize='none'
+                            autoCorrect='off'
+                            spellCheck={false}
+                            onChange={handleUni}
+                            defaultValue={uni}
+                            name='uni' />
                     </div>
-                    <div className='mx-2'>
+                    <div className='col-12'>
                         {(module === 'DescriptiveStatistics') && (
                             <>
                                 <ImagePreview {...{screenshot,
@@ -186,20 +189,23 @@ export const Assignment: React.FC<AssignmentProps>  = (
                                             created.
                                         </p>
                                 }
-                                <button
-                                    onClick={() => void generateScreenshot()}
-                                    className={'btn btn-primary btn-statify ' +
-                                        'me-2 col-4'}>
-                                    Screenshot Graph
-                                </button>
                             </>
                         )}
-                        <button
-                            disabled={pdfButton}
-                            onClick={() => void generatePdfDocument()}
-                            className={'btn btn-primary btn-statify col-4'}>
-                            Create Assignment
-                        </button>
+                        <div className='d-flex flex-column flex-sm-row gap-2'>
+                            {(module === 'DescriptiveStatistics') && (
+                                <button
+                                    onClick={() => void generateScreenshot()}
+                                    className={'btn btn-primary btn-statify'}>
+                                    Screenshot Graph
+                                </button>
+                            )}
+                            <button
+                                disabled={pdfButton}
+                                onClick={() => void generatePdfDocument()}
+                                className={'btn btn-primary btn-statify'}>
+                                Create Assignment
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

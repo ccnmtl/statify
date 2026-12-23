@@ -196,7 +196,7 @@ export const GraphForm: React.FC<GraphFormProps> = ({
     };
 
     return (
-        <div className={'col-md-3'}>
+        <div className={'col-12 col-md-3 mb-4 mb-md-0'}>
             <h2>
                 <small>Instructions</small>
             </h2>

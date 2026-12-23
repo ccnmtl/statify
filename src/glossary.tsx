@@ -43,12 +43,13 @@ export const Glossary: React.FC = () => {
     return (
         <>
             <section className='container'>
-                <h1 className='mx-4 mt-4'>Glossary of Terms</h1>
+                <h1 className='mx-md-4 mt-4'>Glossary of Terms</h1>
                 <div className="mx-auto">
-                    <ul className='row align-items-stretch'>
+                    <ul className='row align-items-stretch list-unstyled'>
                         {definitions.map((term, key) =>
                             <li key={key} className="col-lg-6 no-bullet">
-                                <p className={'glossary p-4 rounded my-2'}>
+                                <p className={
+                                    'glossary p-3 p-md-4 rounded my-2'}>
                                     <strong>{term[0]}</strong>: {term[1]}
                                 </p>
                             </li>

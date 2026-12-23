@@ -31,7 +31,7 @@ export const GraphDisplay: React.FC<GraphDisplayProps> = ({
     return (
         <div id='graph-display'>
             {(genre1 || genre2) && (
-                <div className={'alert statify-alert mx-4'}role={'alert'}>
+                <div className={'alert statify-alert mx-md-4'} role={'alert'}>
                     {(genre1 && !genre2) && (
                         `You are sampling from ${toTitleCase(genre1)}`
                     )}

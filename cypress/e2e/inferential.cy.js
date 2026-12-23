@@ -8,7 +8,7 @@ describe('Inferential Statistics', () => {
         cy.url().should('eq', 'http://localhost:8000/inferential/');
     });
     it('Contains the Inferential Stats attributes', () => {
-        cy.get('h1.py-4').contains('2.Inferential Statistics');
+        cy.get('h1').contains('2.Inferential Statistics');
         cy.wait(6000);
         cy.get('[data-cy="graphForm"]').should('exist');
         cy.get('#firstGenre').scrollIntoView().should('be.visible');

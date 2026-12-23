@@ -18,7 +18,7 @@ export const TabNav: React.FC<TabNavProps> = (
 
     return (
         <>
-            <ul className={'nav nav-pills d-flex'}>
+            <ul className={'nav nav-pills d-flex flex-wrap gap-2 pb-2'}>
                 {tabsInfo.map((tab: TabData, idx) => {
                     return (
                         <li key={idx} className='nav-item'>
@@ -34,7 +34,7 @@ export const TabNav: React.FC<TabNavProps> = (
                 })}
                 {document.getElementById('objectiveModal') &&
                     <li
-                        className={'nav-item ms-auto'}
+                        className={'nav-item ms-md-auto'}
                     >
                         <button
                             className={'nav-link'}
@@ -83,7 +83,7 @@ export const TabNav: React.FC<TabNavProps> = (
                     </li>
                 }
             </ul>
-            <p className={'p-3'}>
+            <p className={'py-3 px-md-3'}>
                 {tabsInfo[activeTab].info}
             </p>
         </>

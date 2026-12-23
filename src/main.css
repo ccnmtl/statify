@@ -46,8 +46,16 @@ li button {
     color: white!important;
 }
 
-.hover-green:hover, .hover-green:focus {
+.hover-green:focus {
     background-color: #37D247!important;
+}
+
+/* Only apply hover colors on devices that can actually hover, so taps on
+   touch screens don't leave elements stuck in the hover state. */
+@media (hover: hover) {
+    .hover-green:hover {
+        background-color: #37D247!important;
+    }
 }
 
 li.active
@@ -109,7 +117,6 @@ form select
 .nav-pills .nav-link
 {
     border: 1px solid #1e1e1e;
-    margin-right: .5em;
     color: #37D247!important;
 }
 
@@ -126,10 +133,12 @@ form select
     background-color: #fff;
 }
 
-.nav-pills .nav-link:hover
-{
-    border: 1px solid #333;
-    background-color: #222;
+@media (hover: hover) {
+    .nav-pills .nav-link:hover
+    {
+        border: 1px solid #333;
+        background-color: #222;
+    }
 }
 
 .statify-section
@@ -254,4 +263,64 @@ form select
 .loading
 {
     color: #37D247;
+}
+
+/* ---------- Mobile / responsive ---------- */
+
+html
+{
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Graphs: no double-tap zoom delay when tapping bars and points */
+svg
+{
+    touch-action: manipulation;
+}
+
+/* Keep scrolling inside the genre list from scrolling the whole page */
+.genre-list
+{
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.genre-toggle
+{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 991.98px)
+{
+    .nav-logo
+    {
+        height: 56px;
+    }
+
+    #navbarSupportedContent .nav-link
+    {
+        padding-top: .6rem;
+        padding-bottom: .6rem;
+    }
+}
+
+@media (max-width: 575.98px)
+{
+    .lead
+    {
+        font-size: 1.1rem;
+    }
+
+    .nav-pills .nav-link
+    {
+        padding: .4rem .75rem;
+    }
+
+    #submit-btn, #reset-btn
+    {
+        padding: .75em 1em;
+    }
 }

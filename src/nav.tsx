@@ -15,6 +15,21 @@ export const Nav: React.FC<PageSelect> = (
         ['3.Comparing Genres', '/comparative/'],
         ['4.Confidence Intervals', '/confidence/']];
 
+    // Links don't reload the page, so close the collapsed mobile menu by hand.
+    // Clicking the toggler keeps Bootstrap's collapse state in sync.
+    const closeMenu = () => {
+        const menu = document.getElementById('navbarSupportedContent');
+        if (menu && menu.classList.contains('show')) {
+            document.querySelector<HTMLButtonElement>(
+                '#nav-global .navbar-toggler')?.click();
+        }
+    };
+
+    const handleNavigate = (path: string) => {
+        setSelected(path);
+        closeMenu();
+    };
+
     return (
         <>
             <nav id='nav-global'
@@ -22,10 +37,11 @@ export const Nav: React.FC<PageSelect> = (
                 data-bs-theme='dark'>
                 <div className='container-fluid'>
                     <Link to='/' className='navbar-brand'
-                        onClick={() => setSelected('/')}
+                        onClick={() => handleNavigate('/')}
                     >
-                        <img src={Logo} alt='Logo' height='80'
-                            className='d-inline-block align-text-top'></img>
+                        <img src={Logo} alt='Statify' height='80'
+                            className='d-inline-block align-text-top
+                                nav-logo'></img>
                     </Link>
                     <button className='navbar-toggler' type='button'
                         data-bs-toggle='collapse'
@@ -42,7 +58,9 @@ export const Nav: React.FC<PageSelect> = (
                                 <li className='nav-item' key={key}>
                                     <Link to={item[1]}
                                         className='nav-link'
-                                        onClick={() => setSelected(item[1])}
+                                        aria-current={selected === item[1] ?
+                                            'page' : undefined}
+                                        onClick={() => handleNavigate(item[1])}
                                     >
                                         {selected === item[1] ?
                                             <strong>{item[0]}</strong> :

@@ -30,20 +30,18 @@ export const GenrePicker: React.FC<GenreProps> = ({
         }
     };
 
-    const handleOutClick = (
-        evt:MouseEvent
-    ): void => {
-        const element = document.getElementById('genre' + x);
-        if (element){
-            if (evt.target !== element && !element.contains(evt.target as Node))
-            {
+    useEffect(() => {
+        const handleOutClick = (evt: MouseEvent): void => {
+            const element = document.getElementById('genre' + x);
+            if (element && evt.target !== element &&
+                !element.contains(evt.target as Node)) {
                 document.getElementById('genreList' + x)
-                    .classList.remove('show');
+                    ?.classList.remove('show');
             }
-        }
-    };
-
-    window.addEventListener('click', handleOutClick);
+        };
+        window.addEventListener('click', handleOutClick);
+        return () => window.removeEventListener('click', handleOutClick);
+    }, [x]);
 
     const sortPopular = function() {
         setGenreNames(Object.values(filteredGenres)
@@ -144,7 +142,7 @@ export const GenrePicker: React.FC<GenreProps> = ({
             <button
                 id={label + 'Genre'}
                 className='btn btn-dark
-                    text-white hover-green'
+                    text-white hover-green w-100 text-start genre-toggle'
                 type='button'
                 data-bs-toggle='collapse'
                 data-bs-target={'#genreList' + x}
@@ -181,7 +179,7 @@ export const GenrePicker: React.FC<GenreProps> = ({
                         Popularity
                     </button>
                 </div>
-                <label htmlFor='search'>
+                <label htmlFor={'search' + x}>
                     Search:
                 </label>
                 <input
@@ -191,7 +189,7 @@ export const GenrePicker: React.FC<GenreProps> = ({
                     placeholder='Search'
                     type='text' />
                 {sortedPopular &&
-                    <label htmlFor='limit' className='mt-3'>
+                    <label htmlFor={'limit' + x} className='mt-3'>
                         <input
                             className='form-check-input mx-2'
                             id={'limit' + x}
@@ -202,7 +200,7 @@ export const GenrePicker: React.FC<GenreProps> = ({
                 }
                 <hr />
                 <ul
-                    className='list-group'
+                    className='list-group genre-list'
                     style={{
                         height: '40vh',
                         minHeight: '200px',

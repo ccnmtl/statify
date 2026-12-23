@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { select, Selection } from 'd3-selection';
 import { tTestTwoSample } from 'simple-statistics';
@@ -6,6 +6,7 @@ import { area, axisBottom, axisLeft, deviation, mean, line, curveNatural,
     ScaleLinear } from 'd3';
 import { BinData, graphBins, toTitleCase, PRIMARY, SECONDARY, GRAPH_BG,
     AUDIO_DEFAULT, StdProps } from '../common';
+import { useWindowWidth } from './utils';
 
 const FONT_SIZE = 14;
 const MARGIN = 30;
@@ -40,13 +41,7 @@ export const EstimatedDistribution: React.FC<EstimatedDistributionProps>  = (
     {stdProps: {data1, data2, audioFeature}, n}
 ) => {
     const svgRef = useRef(null);
-    const [width, setWidth]  = useState<number>();
-
-    const handleResize = function() {
-        setWidth(window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
+    const width = useWindowWidth();
 
     /**
      * Generates a normal distribution curve with an area underneath from the
@@ -199,20 +194,24 @@ export const EstimatedDistribution: React.FC<EstimatedDistributionProps>  = (
                             `p-value = ${sig.toFixed(3)}`);
                 });
         } else {
+            const plotCenter = (x(binData.min) + gWidth) / 2;
+            const narrow = gWidth - x(binData.min) < 320;
             svgGraph.append('g')
                 .call((g) => {
                     g.append('text')
                         .attr('fill', 'white')
                         .attr('text-anchor', 'middle')
-                        .attr('x', gWidth/2 + MARGIN)
+                        .attr('x', plotCenter)
                         .attr('y', (height + MARGIN)/2)
                         .text(() => 'Fewer than 100 datapoints.');
                     g.append('text')
                         .attr('fill', 'white')
                         .attr('text-anchor', 'middle')
-                        .attr('x', gWidth/2 + MARGIN)
+                        .attr('x', plotCenter)
                         .attr('y', (height + MARGIN)/2 + FONT_SIZE * 2)
-                        .text('Click "Submit" to populate the datasets.');});
+                        .text(narrow ?
+                            'Click "Submit" to add data.' :
+                            'Click "Submit" to populate the datasets.');});
         }
         // Construct the Y-axis
         svgGraph.append('g')
@@ -236,13 +235,15 @@ export const EstimatedDistribution: React.FC<EstimatedDistributionProps>  = (
             .attr('transform', `translate(0, ${height})`)
             .call(axisBottom(x).ticks(6).tickSizeOuter(6))
             .call((g) => g.append('text')
-                .attr('x', gWidth/2 + MARGIN)
+                .attr('x', (x(binData.min) + gWidth) / 2)
                 .attr('y', MARGIN + 10)
                 .attr('fill', 'white')
-                .attr('text-anchor', 'center')
+                .attr('text-anchor', 'middle')
                 .text(
                     audioFeature === 'tempo' ?
-                        'Tempo, Beats Per Minute (BPM)' :
+                        (gWidth - x(binData.min) < 300 ?
+                            'Tempo (BPM)' :
+                            'Tempo, Beats Per Minute (BPM)') :
                         toTitleCase(audioFeature  ?? AUDIO_DEFAULT)
                 ))
             .attr('font-size', FONT_SIZE);
