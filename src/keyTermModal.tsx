@@ -32,7 +32,11 @@ export const KeyTermModal: React.FC<ModalProps> = ({
                             {definitions.map((term, key) =>
                                 <li key={key} className="list-group-item">
                                     <p>
-                                        <strong>{term[0]}</strong> - {term[1]}
+                                        {term[0] ?
+                                            <><strong>{term[0]}</strong>
+                                                {' - '}</> :
+                                            null}
+                                        {term[1]}
                                     </p>
                                 </li>
                             )}

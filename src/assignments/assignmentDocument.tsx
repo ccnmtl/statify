@@ -83,17 +83,17 @@ interface AssignmentDocumentProps {
     module: string;
     seed: string;
 }
-const d = new Date();
-const date = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
-
-
 export const AssignmentDocument: React.FC<AssignmentDocumentProps>  = (
     {questions, answers, screenshot, name, uni, module, seed}
 ) =>
 {
+    // Date the PDF is generated, not when the page was first loaded
+    const d = new Date();
+    const date = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+
     const createQA = questions.map((question, index) => {
         return (
-            <>
+            <React.Fragment key={index}>
                 <Text style={styles.questionTitle}>
                     Question {index + 1}
                 </Text>
@@ -106,7 +106,7 @@ export const AssignmentDocument: React.FC<AssignmentDocumentProps>  = (
                 <Text style={styles.answer}>
                     {answers[index]}
                 </Text>
-            </>
+            </React.Fragment>
         );
 
     });

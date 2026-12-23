@@ -62,13 +62,13 @@ export const Assignment: React.FC<AssignmentProps>  = (
                     seed={seed}
                 />
             )).toBlob();
-            saveAs(blob, `${name.replace(/ /g,'_')}_${module}`);
+            saveAs(blob, `${name.trim().replace(/\s+/g,'_')}_${module}.pdf`);
         }
     };
 
     const generateScreenshot = async() => {
         await html2canvas(document.querySelector('#capture'), {
-            backgroundColor: '#00000'
+            backgroundColor: '#000000'
         }).then(canvas => {
 
             const dataURL = canvas.toDataURL('image/png');
