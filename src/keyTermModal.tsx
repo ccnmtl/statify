@@ -14,8 +14,8 @@ export const KeyTermModal: React.FC<ModalProps> = ({
             aria-labelledby='keyTermModalLabel'
             aria-hidden='true'>
             <div
-                className='modal-dialog
-                    modal-dialog-scrollable modal-dialog-variable'>
+                className='modal-dialog modal-dialog-centered
+                    modal-dialog-scrollable modal-fullscreen-sm-down'>
                 <div className='modal-content'>
                     <div className='modal-header'>
                         <h5 className='modal-title'

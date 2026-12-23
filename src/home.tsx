@@ -11,9 +11,9 @@ export const Home: React.FC<SelectionWrapper> = (
 ) => {
     return (
         <section className='container'>
-            <div id={'intro'} className={'p-5 rounded my-5'}>
+            <div id={'intro'} className={'p-4 p-md-5 rounded my-4 my-md-5'}>
                 <div className={'row'}>
-                    <div className={'col-sm-8 py-5 mx-auto'}>
+                    <div className={'col-md-8 py-md-5 mx-auto'}>
                         <h1>Introduction</h1>
                         <p>
                             Throughout the ages, music has been used as a way
@@ -46,7 +46,8 @@ export const Home: React.FC<SelectionWrapper> = (
                             Good question. Let&apos;s Statify!
                         </Link>
                     </div>
-                    <div className={'col-sm-4 py-5 mx-auto'}>
+                    <div className={
+                        'col-8 col-sm-6 col-md-4 pt-4 py-md-5 mx-auto'}>
                         <img src={Phone}
                             alt={`A hand holding a phone with the spotify
                                 logo. The image is made up shades of

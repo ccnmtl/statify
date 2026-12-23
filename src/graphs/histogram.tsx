@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import {
     BinData, graphBins, toTitleCase, SECONDARY, GRAPH_BG, HIGHLIGHT_2,
     AUDIO_DEFAULT, OVERLAP, HIGHLIGHT_OVERLAP, StdProps,
@@ -7,6 +7,7 @@ import { axisBottom, axisLeft } from 'd3';
 import { bin, Bin } from 'd3-array';
 import { scaleLinear } from 'd3-scale';
 import { select, Selection } from 'd3-selection';
+import { anchorWithin, useWindowWidth } from './utils';
 
 
 const FONT_SIZE = 14;
@@ -32,13 +33,7 @@ export const Histogram: React.FC<HistogramProps>  = (
 ) => {
     const svgRef = useRef(null);
     const whichHisto = n ? 'DistributionHistogram' : 'SampleDataHistogram';
-    const [width, setWidth]  = useState<number>();
-
-    const handleResize = function() {
-        setWidth(window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
+    const width = useWindowWidth();
 
     const generateDetails = function(
         bin:Bin<number, number>,
@@ -47,6 +42,12 @@ export const Histogram: React.FC<HistogramProps>  = (
         x:number,
         y:number,
     ) {
+        const label = `[${bin.x0}, ${bin.x1}] : ${bin.length}`;
+        const svgWidth = Number.parseInt(
+            select(svgRef.current).style('width'));
+        // Keep the label inside the graph on narrow screens
+        const anchor = anchorWithin(x, MARGIN + Y_LABEL, svgWidth - MARGIN,
+            label.length * FONT_SIZE * 0.3);
         group.append('text')
             .attr('id', id)
             .attr('fill', 'white')
@@ -54,10 +55,11 @@ export const Histogram: React.FC<HistogramProps>  = (
             .attr('paint-order', 'stroke')
             .attr('stroke', 'black')
             .attr('stroke-width', 2)
-            .attr('text-anchor', 'middle')
+            .attr('text-anchor', anchor)
+            .attr('pointer-events', 'none')
             .attr('x', x)
             .attr('y', y)
-            .text(`[${bin.x0}, ${bin.x1}] : ${bin.length}`);
+            .text(label);
     };
 
     const buildBar = function(
@@ -198,13 +200,15 @@ export const Histogram: React.FC<HistogramProps>  = (
             .attr('transform', `translate(0, ${height})`)
             .call(axisBottom(x).ticks(6).tickSizeOuter(6))
             .call((g) => g.append('text')
-                .attr('x', gWidth/2 + MARGIN)
+                .attr('x', (MARGIN + Y_LABEL + gWidth) / 2)
                 .attr('y', MARGIN + 10)
                 .attr('fill', 'white')
-                .attr('text-anchor', 'center')
+                .attr('text-anchor', 'middle')
                 .text(
                     !audioFeature || audioFeature === 'tempo' ?
-                        'Tempo, Beats Per Minute (BPM)' :
+                        (activeArea < 300 ?
+                            'Tempo (BPM)' :
+                            'Tempo, Beats Per Minute (BPM)') :
                         toTitleCase(audioFeature)
                 ))
             .attr('font-size', FONT_SIZE);

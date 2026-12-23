@@ -126,8 +126,10 @@ export const ComparingGenres: React.FC<GraphProps> = (graphProps) => {
         <>
             <section className={'statify-section'}>
                 <div className={'container-fluid'}>
-                    <h1 className={'py-4 px-3'}>3.Comparing Genres</h1>
-                    <p className={'lead py-4 px-3'}>
+                    <h1 className={'pt-4 pb-2 py-md-4 px-md-3'}>
+                        3.Comparing Genres
+                    </h1>
+                    <p className={'lead pb-3 py-md-4 px-md-3'}>
                         This Comparing Genres simulation will help you explore
                         the fundamental logic of hypothesis tests. The
                         simulation will have you compare data from audio
@@ -141,7 +143,7 @@ export const ComparingGenres: React.FC<GraphProps> = (graphProps) => {
             </section>
             <section className={'mt-4 graph'}>
                 <div className={'container-fluid'}>
-                    <div className={'d-flex flex-row-reverse'}>
+                    <div className={'row flex-md-row-reverse'}>
                         <GraphForm
                             {...{activeTab, graphProps, instructions}}
                             lineProps={{prevData, prevData2} as LineProps}
@@ -163,7 +165,7 @@ export const ComparingGenres: React.FC<GraphProps> = (graphProps) => {
                                 max: graphMax,
                                 setMin: setGraphMin,
                                 setMax: setGraphMax}} />
-                        <div className="col-md-9">
+                        <div className="col-12 col-md-9">
                             <GraphDisplay
                                 {...{graphTypes}}
                                 stdProps={{audioFeature, data1, data2, genre1,

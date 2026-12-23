@@ -3,7 +3,9 @@ import {
     BinData, graphBins, PRIMARY, SECONDARY, GRAPH_BG, FONT_SIZE, HIGHLIGHT_1,
     HIGHLIGHT_2, AUDIO_DEFAULT, LineProps, LineSetProps, StdProps, GraphRange
 } from '../common';
-import { cumulativeMeanFunc } from './utils';
+import {
+    anchorWithin, cumulativeMeanFunc, isCoarsePointer, useWindowWidth
+} from './utils';
 import { line, axisBottom, axisLeft } from 'd3';
 import { scaleLinear, ScaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
@@ -26,20 +28,11 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
 }) => {
     const svgRef = useRef(null);
 
-    const [width, setWidth] = useState<number>();
+    const width = useWindowWidth();
     const [cumulativeMean, setCumulativeMean] =
         useState<number[]>(cumulativeMeanFunc(data1));
     const [cumulativeMean2, setCumulativeMean2] =
         useState<number[]>(cumulativeMeanFunc(data2));
-    let resizeTimeout;
-
-    const handleResize = () => {
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            setWidth(window.innerWidth);
-        }, 10); // Adjust the timeout duration as needed
-    };
 
     const getRange = function(data: number[], min: number, max: number
     ):[number, number] {
@@ -65,8 +58,6 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
         }
     };
 
-    window.addEventListener('resize', handleResize);
-
     useEffect(() => {
         const cm = cumulativeMeanFunc(data1);
         const cm2 = cumulativeMeanFunc(data2);
@@ -89,6 +80,11 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
         svgGraph.selectAll('g').remove();
         const gWidth = Number.parseInt(svgGraph.style('width')) - MARGIN;
         const HEIGHT = Number.parseInt(svgGraph.style('height')) - (MARGIN - 7);
+        const plotRight = gWidth + 20;
+        // Bigger hit areas for fingers than for a mouse
+        const hoverRadius = isCoarsePointer() ? 12 : 6;
+        const labelAnchor = (d: [number, number]) =>
+            anchorWithin(d[0], MARGIN, plotRight, 55);
 
         const datapoints = [];
         cumulativeMean.map((x) => {
@@ -122,23 +118,24 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
             .call(axisLeft(y))
             .call((g) => g.select('.domain').remove())
             .call((g) => g.append('text')
-                .attr('x', -HEIGHT/2.5)
+                .attr('x', -(HEIGHT + MARGIN) / 2)
                 .attr('y', -MARGIN + 10)
                 .attr('transform', 'rotate(270)')
                 .attr('fill', 'white')
-                .attr('text-anchor', 'center')
+                .attr('text-anchor', 'middle')
                 .text('Sample Mean'))
             .attr('font-size', FONT_SIZE);
 
         // Create X axis
         svgGraph.append('g')
             .attr('transform', `translate(0,${HEIGHT})`)
-            .call(axisBottom(x))
+            .call(axisBottom(x)
+                .ticks(Math.max(2, Math.floor((plotRight - MARGIN) / 60))))
             .call((g) => g.append('text')
-                .attr('x', gWidth/2 + MARGIN)
+                .attr('x', (MARGIN + plotRight) / 2)
                 .attr('y', MARGIN - 10)
                 .attr('fill', 'white')
-                .attr('text-anchor', 'right')
+                .attr('text-anchor', 'middle')
                 .text('# of data points'))
             .attr('font-size', FONT_SIZE);
 
@@ -227,7 +224,7 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
             .data(cm)
             .enter()
             .append('circle')
-            .attr('r', 6)
+            .attr('r', hoverRadius)
             .attr('cx', d=>d[0])
             .attr('cy', d=>d[1])
             .style('fill', 'rgba(255,255,255,0)');
@@ -243,7 +240,8 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
             .attr('x', d => d[0])
             .attr('y', d => d[1])
             .attr('dy', -20)
-            .attr('text-anchor', 'middle')
+            .attr('text-anchor', labelAnchor)
+            .attr('pointer-events', 'none')
             .attr('class', 'circle-label')
             .attr('z-index', 100)
             .style('opacity', 0)
@@ -314,7 +312,7 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
                 .data(cm2)
                 .enter()
                 .append('circle')
-                .attr('r', 6)
+                .attr('r', hoverRadius)
                 .attr('cx', d=>d[0])
                 .attr('cy', d=>d[1])
                 .style('fill', 'rgba(255,255,255,0)');
@@ -330,7 +328,8 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
                 .attr('x', d => d[0])
                 .attr('y', d => d[1])
                 .attr('dy', -20)
-                .attr('text-anchor', 'middle')
+                .attr('text-anchor', labelAnchor)
+                .attr('pointer-events', 'none')
                 .attr('class', 'circle-label2')
                 .style('opacity', 0)
                 .attr('z-index', 100)
@@ -347,8 +346,7 @@ export const CumulativeSampleMean: React.FC<CumulativeSampleMeanProps>  = ({
                 })
                 .on('mouseout', function(event, d) {
                     select(this)
-                        .attr('r', 2)
-                        .style('fill', 'white');
+                        .style('fill', 'rgba(255,255,255,0)');
 
                     svgGraph.selectAll('#genre2text .circle-label2')
                         .filter(data => data === d)

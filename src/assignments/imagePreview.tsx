@@ -18,7 +18,7 @@ export const ImagePreview: React.FC<PreviewProps> = (
     return (
         <div className='row'>
             {screenshot.map((image, key) => (
-                <div key={key} className='col'>
+                <div key={key} className='col-12 col-sm-6 col-lg-4'>
                     <div className='card my-2'>
                         <button value={key}
                             style={{
@@ -29,11 +29,13 @@ export const ImagePreview: React.FC<PreviewProps> = (
                                 width: '2.5rem'
                             }}
                             className='btn btn-danger float-end col-1 m-1'
+                            aria-label={'Remove screenshot ' + (key + 1)}
                             onClick={removeImage}
                         >
                             X
                         </button>
-                        <img src={image} alt={'Graph preview ' + (key + 1)} />
+                        <img src={image} className='img-fluid'
+                            alt={'Graph preview ' + (key + 1)} />
                     </div>
                 </div>
             ))}

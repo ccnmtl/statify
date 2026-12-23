@@ -13,7 +13,7 @@ export const Footer: React.FC<PageSelect> = (
             id='footer-global'
         >
             <ul className='navbar-nav footer'>
-                <li className='nav-item me-5'>
+                <li className='nav-item me-4 me-md-5'>
                     <Link to='/about/'
                         className='nav-link'
                         onClick={() => setSelected('/about/')}
@@ -38,7 +38,7 @@ export const Footer: React.FC<PageSelect> = (
                     Columbia University'
                     rel='noreferrer'>
                     <img src={Logo}
-                        className='mx-auto d-block img-fluid mt-3'
+                        className='mx-auto d-block img-fluid mt-3 px-3'
                         alt='Center for Teaching and Learning
                         at Columbia University'
                         itemProp='logo' width='290' />

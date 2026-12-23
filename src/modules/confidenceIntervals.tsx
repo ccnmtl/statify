@@ -105,8 +105,10 @@ export const ConfidenceIntervals: React.FC<GraphProps> = (graphProps) => {
         <>
             <section className={'statify-section'}>
                 <div className={'container-fluid'}>
-                    <h1 className={'py-4 px-3'}>4.Confidence Intervals</h1>
-                    <p className='lead py-4 px-3'>
+                    <h1 className={'pt-4 pb-2 py-md-4 px-md-3'}>
+                        4.Confidence Intervals
+                    </h1>
+                    <p className='lead pb-3 py-md-4 px-md-3'>
                         The Confidence Interval is a range of values that is
                         likely to contain the true population parameter,
                         calculated from sample statistics and a desired
@@ -123,7 +125,7 @@ export const ConfidenceIntervals: React.FC<GraphProps> = (graphProps) => {
             </section>
             <section className={'mt-4 graph'}>
                 <div className={'container-fluid'}>
-                    <div className={'d-flex flex-row-reverse'}>
+                    <div className={'row flex-md-row-reverse'}>
                         <GraphForm
                             {...{activeTab, graphProps, instructions}}
                             lineProps={{prevData, prevData2} as LineProps}
@@ -140,7 +142,7 @@ export const ConfidenceIntervals: React.FC<GraphProps> = (graphProps) => {
                                 setMeanData1, setMeanData2, setPRNG,
                                 setSeed}}
                             graphRange={{} as GraphRange} />
-                        <div className="col-md-9">
+                        <div className="col-12 col-md-9">
                             <GraphDisplay
                                 graphTypes={[1, 2, 6]}
                                 stdProps={{audioFeature, data1, data2, genre1,

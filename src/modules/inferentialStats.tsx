@@ -122,10 +122,10 @@ export const InferentialStats: React.FC<GraphProps> = ({
         <>
             <section className={'statify-section'}>
                 <div className={'container-fluid'}>
-                    <h1 className={'py-4 px-3'}>
+                    <h1 className={'pt-4 pb-2 py-md-4 px-md-3'}>
                         2.Inferential Statistics
                     </h1>
-                    <p className='lead py-4 px-3'>
+                    <p className='lead pb-3 py-md-4 px-md-3'>
                         Inferential statistics involves making population
                         inferences based on sample data. The simulations in
                         this unit will help you to better understand sampling
@@ -139,7 +139,7 @@ export const InferentialStats: React.FC<GraphProps> = ({
             </section>
             <section className={'mt-4 graph'}>
                 <div className={'container-fluid'}>
-                    <div className={'d-flex flex-row-reverse'}>
+                    <div className={'row flex-md-row-reverse'}>
                         <GraphForm
                             {...{activeTab, instructions}}
                             lineProps={{} as LineProps}
@@ -161,7 +161,7 @@ export const InferentialStats: React.FC<GraphProps> = ({
                                 setMin: setGraphMin,
                                 setMax: setGraphMax
                             }} />
-                        <div className="col-md-9">
+                        <div className="col-12 col-md-9">
                             <GraphDisplay
                                 {...{graphTypes}}
                                 stdProps={{audioFeature, data1,

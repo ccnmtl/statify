@@ -85,10 +85,10 @@ export const DescriptiveStats: React.FC<GraphProps> = ({
         <>
             <section className={'statify-section'}>
                 <div className={'container-fluid'}>
-                    <h1 className={'py-4 px-3'}>
+                    <h1 className={'pt-4 pb-2 py-md-4 px-md-3'}>
                         1.Descriptive Statistics
                     </h1>
-                    <p className='lead py-4 px-3'>
+                    <p className='lead pb-3 py-md-4 px-md-3'>
                         Descriptive statistics involves describing datasets
                         using standard terminology and identifying the
                         limitations of what can be inferred from a single
@@ -105,7 +105,7 @@ export const DescriptiveStats: React.FC<GraphProps> = ({
             </section>
             <section className={'mt-4 graph'}>
                 <div className={'container-fluid'}>
-                    <div className={'d-flex flex-row-reverse'}>
+                    <div className={'row flex-md-row-reverse'}>
                         <GraphForm
                             {...{activeTab, instructions}}
                             fieldProps={{genre1Field: true,
@@ -120,7 +120,7 @@ export const DescriptiveStats: React.FC<GraphProps> = ({
                                 dataPoints: 1, genre1, prng,
                                 seed} as StdProps}
                             graphRange={{} as GraphRange} />
-                        <div className="col-md-9">
+                        <div className="col-12 col-md-9">
                             <GraphDisplay
                                 stdProps= {{ audioFeature: AUDIO_DEFAULT,
                                     data1, genre1} as StdProps}
