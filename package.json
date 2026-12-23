@@ -80,7 +80,7 @@
     "ts-node": "^10.9.1",
     "webpack": "^5.82.0",
     "webpack-cli": "^7.3.3",
-    "webpack-dev-server": "^5.0.0"
+    "webpack-dev-server": "^6.4.1"
   },
   "overrides": {
     "eslint-plugin-react": {
