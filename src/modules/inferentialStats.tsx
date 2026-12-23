@@ -56,7 +56,7 @@ const questions: string[] = [
     'What do the x and y axes of the Cumulative Sample Mean plot represent?',
     'What information does the Cumulative Sample Mean plot provide that the '+
         'Sample Data histogram does not?',
-    'What happens to the distribution of the sample means as more data'+
+    'What happens to the distribution of the sample means as more data '+
         'points are added to each sample? Why does this happen?',
     'Continue drawing data points until you have collected 12 samples (100 '+
         'data points each). What statistical parameters could you use to '+
@@ -90,7 +90,7 @@ const objectives = [
 ];
 
 export const InferentialStats: React.FC<GraphProps> = ({
-    setStore, genres
+    setStore, genres, genresError, retryGenres
 }) => {
     const [activeTab, setActiveTab] = useState<number>(0);
     const [audioFeature, setAudioFeature] = useState<string>();
@@ -149,7 +149,8 @@ export const InferentialStats: React.FC<GraphProps> = ({
                                 genre1Field: true,
                                 seedField: true} as FieldProps}
                             graphProps={{
-                                genres, store: {} as Store} as GraphProps}
+                                genres, genresError, retryGenres,
+                                store: {} as Store} as GraphProps}
                             stdProps={{audioFeature, data1, dataPoints,
                                 genre1, meanData1, prng, seed} as StdProps}
                             setStdProps={{setAudioFeature, setData1,

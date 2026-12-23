@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { init } from '@sentry/react';
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { Nav } from './nav';
 import { DescriptiveStats} from './modules/descriptiveStats';
 import { Home} from './home';
@@ -11,7 +11,7 @@ import { Glossary } from './glossary';
 import { Footer } from './footer';
 import ReactGA from 'react-ga4';
 import { About } from './about';
-import { Store, Genres, createSeedString, failureCallback } from './common';
+import { Store, Genres, createSeedString } from './common';
 import { NotFound } from './notFound';
 
 
@@ -21,37 +21,60 @@ if (process.env.NODE_ENV === 'production') {
     });
 }
 
+ReactGA.initialize('G-TKVQP6RR12', {
+    gtagOptions: {anonymizeIp: true},
+    testMode:
+        typeof process !== 'undefined' && process.env.NODE_ENV === 'test'
+});
+
+// Routes are declared with a trailing slash; accept '/about' as '/about/'
+const GENRES_URL = 'https://s3.amazonaws.com/statify.stage.ctl.columbia.edu/' +
+    'public/trackDataByGenre.json';
+
+const normalizePath = (path: string) =>
+    path.endsWith('/') ? path : path + '/';
+
 export const App: React.FC = () => {
-    const options = {
-        gtagOptions: {anonymizeIp: true},
-        testMode:
-            typeof process !== 'undefined' && process.env.NODE_ENV === 'test'
-    };
-
-    ReactGA.initialize('G-TKVQP6RR12', options);
-
-    const initalSeed = createSeedString();
+    const location = useLocation();
     const [store, setStore] =
-        useState<Store>({seed: initalSeed} as Store);
-    const [selected, setSelected] = useState(location.pathname);
+        useState<Store>(() => ({seed: createSeedString()} as Store));
+    const [selected, setSelected] = useState(
+        normalizePath(location.pathname));
     const [genres, setGenres] = useState<Genres | null>(null);
+    const [genresError, setGenresError] = useState<boolean>(false);
 
+    // Keep the nav highlight and analytics in step with the URL, including
+    // browser back/forward navigation.
     useEffect(() => {
+        setSelected(normalizePath(location.pathname));
         ReactGA.send({
             hitType: 'pageview',
-            page: window.location.pathname + window.location.search
+            page: location.pathname + location.search
         });
-        fetch('https://s3.amazonaws.com/statify.stage.ctl.columbia.edu/public/trackDataByGenre.json')
-            .then(response => response.json(), failureCallback)
-            .then(data => {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-                setGenres(data);
-            }, failureCallback)
-            .catch(error => {
-                console.error('Error fetching JSON data:', error);
-            });
+    }, [location.pathname, location.search]);
 
+    const loadGenres = useCallback(() => {
+        setGenresError(false);
+        fetch(GENRES_URL)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                return response.json() as Promise<Genres>;
+            })
+            .then(data => setGenres(data))
+            .catch(error => {
+                console.error('Error fetching genre data:', error);
+                setGenresError(true);
+            });
     }, []);
+
+    useEffect(() => {
+        loadGenres();
+    }, [loadGenres]);
+
+    const moduleProps = {
+        store, setStore, genres, genresError, retryGenres: loadGenres};
 
     return (
         <>
@@ -63,16 +86,16 @@ export const App: React.FC = () => {
                 <Route path='/about/' element={<About />} />
                 <Route path='/descriptive/'
                     element={<DescriptiveStats
-                        {...{store, setStore, genres}} />} />
+                        {...moduleProps} />} />
                 <Route path='/inferential/'
                     element={<InferentialStats
-                        {...{store, setStore, genres}} />} />
+                        {...moduleProps} />} />
                 <Route path='/comparative/'
                     element={<ComparingGenres
-                        {...{store, setStore, genres}} />} />
+                        {...moduleProps} />} />
                 <Route path='/confidence/'
                     element={<ConfidenceIntervals
-                        {...{store, setStore, genres}} />} />
+                        {...moduleProps} />} />
                 <Route path='/glossary/'
                     element={<Glossary />} />
             </Routes>

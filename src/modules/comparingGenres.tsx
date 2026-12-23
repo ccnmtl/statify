@@ -24,11 +24,11 @@ const comparingTabs: TabData[] = [
             'sample becomes more representative of the population).'},
     {   title: 'Part 3.2',
         info: 'In Part 3.2 you will play with different genres and audio '+
-            'features, checking how their previous expectations compare to '+
+            'features, checking how your previous expectations compare to '+
             'the data sampled.'},
     {   title: 'Part 3.3',
         info: 'In Part 3.3 you will continue to play with different genres '+
-            'and audio features, checking how their previous expectations '+
+            'and audio features, checking how your previous expectations '+
             'compare to the data sampled.'},
     {   title: 'Part 3.4',
         info: 'In Part 3.4 you will compare sampling distributions for two '+
@@ -41,16 +41,17 @@ const comparingTabs: TabData[] = [
 const questions: string[] = [
     'Draw 100 data points. What is the mean tempo for each genre when N = 100?'+
         ' (make sure that you are comparing them by Audio Feature = tempo). '+
-        'Which genre has a higher tempo? Note: If you mouse over a point on'+
-        'the Cumulative Sample Mean graph you will be provided the sample mean'+
+        'Which genre has a higher tempo? Note: If you hover over (or tap) a '+
+        'point on the Cumulative Sample Mean graph you will be provided the '+
+        'sample mean'+
         ' for a given number of data points.',
     'Based on this data, can you say definitively whether the genres have'+
         ' different tempos? Why or why not?',
     'Continue drawing data points. Looking at the Cumulative Sample Mean plot,'+
         ' how does the overlap between the sampling distributions change as '+
         'the number of data points in each sample increases? Why?',
-    'Select any two genres from the dropdown menus on the left. Draw 1200 data'+
-        'points for any two of the nine available audio parameters. '+
+    'Select any two genres from the dropdown menus. Draw 1200 data '+
+        'points for any two of the seven available audio parameters. '+
         'Intuitively, you can say that two populations can be said to be '+
         'different if their sampling distributions have minimal overlap. Based'+
         ' on the distribution of sample means for the two audio features that '+
@@ -102,7 +103,7 @@ export const ComparingGenres: React.FC<GraphProps> = (graphProps) => {
     const [genre1, setGenre1] = useState<string>(store.genre1);
     const [genre2, setGenre2] = useState<string>(store.genre2);
     const [oldData, setOldData] = useState(data1);
-    const [oldData2, setOldData2] = useState(data1);
+    const [oldData2, setOldData2] = useState(data2);
     const [prevData, setPrevData] =
         useState<number[][]>(store.prevData ?? []);
     const [prevData2, setPrevData2] =

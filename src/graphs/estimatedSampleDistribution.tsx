@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { select, Selection } from 'd3-selection';
-import { tTestTwoSample } from 'simple-statistics';
+import { errorFunction, tTestTwoSample } from 'simple-statistics';
 import { area, axisBottom, axisLeft, deviation, mean, line, curveNatural,
     ScaleLinear } from 'd3';
 import { BinData, graphBins, toTitleCase, PRIMARY, SECONDARY, GRAPH_BG,
@@ -28,6 +28,22 @@ export const gaussian = function(x:number, se:number, mean:number, n:number) {
     }
     const z = (x - mean) / se;
     return GAUSSIAN * Math.exp(-0.5 * z * z) / se * n;
+};
+
+/**
+ * Two-sided p-value for a t statistic. Each sample here has 100 points, so
+ * the t-test has 198 degrees of freedom and the normal distribution is a
+ * very close approximation of the t distribution (within ~0.002).
+ * p = 2 * (1 - Phi(|t|)) = 1 - erf(|t| / sqrt(2))
+ */
+export const twoSidedPValue = function(t: number) {
+    if (Number.isNaN(t)) {
+        return 1; // no difference and no variance: nothing to distinguish
+    }
+    if (!Number.isFinite(t)) {
+        return 0;
+    }
+    return Math.max(0, 1 - errorFunction(Math.abs(t) / Math.SQRT2));
 };
 
 export const stdError = function(data:number[], n:number) {
@@ -174,9 +190,9 @@ export const EstimatedDistribution: React.FC<EstimatedDistributionProps>  = (
             generateCurve(svgGraph, 'curve2', projection, data2, curve,
                 fill, SECONDARY, se2, mean2, x, y);
             // Display the P-value
-            const t = Math.abs(data1.length > 1 ?
-                tTestTwoSample(data1, data2) : 0);
-            const sig = 1/(Math.pow(t, Math.PI)+1);
+            const t = data1.length > 1 ?
+                tTestTwoSample(data1, data2) ?? 0 : 0;
+            const sig = twoSidedPValue(t);
             svgGraph.append('g')
                 .attr('id', 'title-header')
                 .call((g) => {

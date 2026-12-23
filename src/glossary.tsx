@@ -5,14 +5,14 @@ export const Glossary: React.FC = () => {
         [
             'Data Point',
             'a discrete unit of information derived from a measurement. It\
-                could be number or a word for example, but it has to be\
+                could be a number or a word for example, but it has to be\
                 distinguishable from other data points.'
         ],
         [
             'Estimated Sampling Distribution',
             'probability distribution that approximates the sampling\
                 distribution (of the mean), but is based only on a single\
-                sample. To sample mean is used to estimate the true mean of\
+                sample. The sample mean is used to estimate the true mean of\
                 the population, while the formula SE=SD/√N is used to\
                 approximate the standard error of the sampling distribution.'
         ],
@@ -23,7 +23,7 @@ export const Glossary: React.FC = () => {
         ],
         [
             'Sample',
-            'a collections of measurements or observations. A sample\
+            'a collection of measurements or observations. A sample\
                 can have one or more data points and is a subset of the\
                 population.'
         ],

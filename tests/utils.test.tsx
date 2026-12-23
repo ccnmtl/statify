@@ -1,5 +1,5 @@
 import { 
-    GAUSSIAN, gaussian, stdError
+    GAUSSIAN, gaussian, stdError, twoSidedPValue
 } from '../src/graphs/estimatedSampleDistribution';
 //TODO: mock out genres
 
@@ -48,3 +48,17 @@ describe('Standard Error Function', () => {
     //     expect(points1).toEqual(points2);
     // });
 // });
+describe('Two-sided p-value', () => {
+    test('matches known normal-distribution values', () => {
+        expect(twoSidedPValue(0)).toBeCloseTo(1, 5);
+        expect(twoSidedPValue(1)).toBeCloseTo(0.3173, 3);
+        expect(twoSidedPValue(1.96)).toBeCloseTo(0.05, 3);
+        expect(twoSidedPValue(3)).toBeCloseTo(0.0027, 3);
+    });
+    test('is symmetric in t', () => {
+        expect(twoSidedPValue(-2.5)).toBeCloseTo(twoSidedPValue(2.5), 10);
+    });
+    test('handles infinite t (identical-variance edge cases)', () => {
+        expect(twoSidedPValue(Infinity)).toBe(0);
+    });
+});

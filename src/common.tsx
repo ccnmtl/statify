@@ -134,6 +134,10 @@ export interface GraphProps {
     store: Store;
     setStore: React.Dispatch<React.SetStateAction<Store>>;
     genres: Genres;
+    // True when the genre data could not be downloaded
+    genresError?: boolean;
+    // Tries the genre download again
+    retryGenres?: () => void;
 }
 
 export interface PageSelect {

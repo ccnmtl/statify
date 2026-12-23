@@ -26,7 +26,7 @@ export const GraphForm: React.FC<GraphFormProps> = ({
     activeTab, instructions,
     fieldProps: {audioFeatureField, dataPointsField, genre1Field, genre2Field,
         seedField},
-    graphProps: {genres, setStore},
+    graphProps: {genres, genresError, retryGenres, setStore},
     lineProps: {prevData, prevData2},
     lineSetProps: {setPrevData, setPrevData2},
     stdProps: {audioFeature, data1, data2, dataPoints, genre1, genre2,
@@ -63,7 +63,8 @@ export const GraphForm: React.FC<GraphFormProps> = ({
                 setPrevData2([]);
             }
         }
-        if (graphRange.min) {
+        // Reset the cumulative-mean y-axis range (0 is a valid minimum)
+        if (graphRange?.setMin) {
             graphRange.setMax(null);
             graphRange.setMin(null);
         }
@@ -86,66 +87,43 @@ export const GraphForm: React.FC<GraphFormProps> = ({
 
     const N = 100; // The number of datapoints to compile into the mean
 
+    /**
+     * Draws the next batch of points for one genre. A sample holds at most N
+     * points: once it is full the next draw starts a new sample. When a sample
+     * reaches exactly N points its mean is returned so it can be added to the
+     * sampling distribution. The mean is computed from the same points that
+     * are displayed.
+     */
+    const drawSample = (
+        genre: string, current: number[]
+    ): [number[], number | null] => {
+        const base = current.length >= N ? [] : current;
+        const count = Math.min(dataPoints, N - base.length);
+        const next = [
+            ...base,
+            ...getDataPoints(genre, audioFeature, count, prng, genres)];
+        const mean = next.length === N ?
+            next.reduce((sum, value) => sum + value, 0) / N :
+            null;
+        return [next, mean];
+    };
+
     const handleDataUpdate = (evt: React.FormEvent<HTMLFormElement>): void => {
         evt.preventDefault();
-        if (genre1) {
-            if (data1.length === N) {
-                if (dataPoints === N) {
-                    setMeanData1([
-                        ...meanData1,
-                        getDataPoints(genre1, audioFeature, N, prng, genres
-                        ).reduce((i, sum) => i + sum) / N]);
-                }
-                setData1([
-                    ...getDataPoints(genre1, audioFeature, dataPoints, prng,
-                        genres)]);
-                if (genre2) {
-                    if (dataPoints === N) {
-                        setMeanData2([
-                            ...meanData2,
-                            getDataPoints(genre2, audioFeature, N, prng, genres
-                            ).reduce((i, sum) => i + sum) / N]);
-                    }
-                    setData2([
-                        ...getDataPoints(
-                            genre2, audioFeature, dataPoints, prng, genres)]);
-                }
-            } else if (data1.length + dataPoints >= N) {
-                setMeanData1([
-                    ...meanData1,
-                    [
-                        ...data1,
-                        ...getDataPoints(genre1, audioFeature, N - data1.length,
-                            prng, genres)].reduce((i, sum) => i + sum) / N]);
-                setData1([
-                    ...data1,
-                    ...getDataPoints(genre1, audioFeature, N - data1.length,
-                        prng, genres)]);
-                if (genre2) {
-                    setMeanData2([
-                        ...meanData2,
-                        [
-                            ...data2,
-                            ...getDataPoints(genre2, audioFeature,
-                                N - data2.length, prng, genres)
-                        ].reduce((i, sum) => i + sum) / N]);
-                    setData2([
-                        ...data2,
-                        ...getDataPoints(
-                            genre2, audioFeature, N - data1.length, prng,
-                            genres)]);
-                }
-            } else {
-                setData1([
-                    ...data1,
-                    ...getDataPoints(genre1, audioFeature, dataPoints, prng,
-                        genres)]);
-                if (genre2) {
-                    setData2([
-                        ...data2,
-                        ...getDataPoints(genre2, audioFeature, dataPoints,
-                            prng, genres)]);
-                }
+        if (!genre1) {
+            return;
+        }
+        const [next1, mean1] = drawSample(genre1, data1);
+        setData1(next1);
+        // Not every module tracks the sampling distribution (e.g. Descriptive)
+        if (mean1 !== null && setMeanData1) {
+            setMeanData1([...(meanData1 ?? []), mean1]);
+        }
+        if (genre2) {
+            const [next2, mean2] = drawSample(genre2, data2 ?? []);
+            setData2(next2);
+            if (mean2 !== null && setMeanData2) {
+                setMeanData2([...(meanData2 ?? []), mean2]);
             }
         }
     };
@@ -210,8 +188,22 @@ export const GraphForm: React.FC<GraphFormProps> = ({
                 className='p-2 graph-inputs'
                 data-cy={'graphForm'}
                 onSubmit={handleDataUpdate}>
-                {!genres ? (
-                    <p className='loading fs-5 fw-bold'>
+                {genresError ? (
+                    <div className='alert alert-danger mb-3' role='alert'
+                        data-cy='genresError'>
+                        <p className='mb-2'>
+                            We couldn&apos;t load the genre data. Check your
+                            internet connection and try again.
+                        </p>
+                        <button type='button'
+                            className='btn btn-sm btn-outline-danger'
+                            data-cy='retryGenres'
+                            onClick={retryGenres}>
+                            Try again
+                        </button>
+                    </div>
+                ) : !genres ? (
+                    <p className='loading fs-5 fw-bold' role='status'>
                         Loading genres...
                     </p>
                 ) : (

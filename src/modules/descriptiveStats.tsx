@@ -17,7 +17,7 @@ const descriptiveTabs: TabData[] = [
         title: 'Part 1.1',
         info: 'The purpose of Part 1.1 is to introduce students to the '+
             'following fundamental concepts: data point, sample, population, '+
-            'histogram. Students click the “Draw data point” button to '+
+            'histogram. Students click the “Submit” button to '+
             'generate a sample. The “Sample Data” histogram shows the '+
             'distribution of data points within the sample.'
     }
@@ -68,7 +68,7 @@ const objectives = [
 ];
 
 export const DescriptiveStats: React.FC<GraphProps> = ({
-    genres, setStore
+    genres, genresError, retryGenres, setStore
 }) => {
     const [activeTab, setActiveTab] = useState<number>(0);
     const [data1, setData1] = useState<number[]>([]);
@@ -111,7 +111,8 @@ export const DescriptiveStats: React.FC<GraphProps> = ({
                             fieldProps={{genre1Field: true,
                                 seedField: true} as FieldProps}
                             graphProps={{
-                                genres, store: {} as Store} as GraphProps}
+                                genres, genresError, retryGenres,
+                                store: {} as Store} as GraphProps}
                             lineProps={{} as LineProps}
                             lineSetProps={{} as LineSetProps}
                             setStdProps={{setData1,
